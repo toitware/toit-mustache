@@ -46,7 +46,7 @@ class Renderer implements Visitor:
   visit-variable node/VariableNode -> none:
     write-indentation_
     value := lookup-value node.name
-    if not value: return
+    if value == null: return
     // The lines of the value are not indented.
     output_.write (node.escape ? html-escape "$value" : "$value")
 
