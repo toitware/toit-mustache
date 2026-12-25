@@ -40,6 +40,7 @@ install-pkgs:
 test: $(SPEC_PATH) install-pkgs
 	@$(TOIT) tests/spec-test.toit $(SPEC_PATH)/specs
 	@$(TOIT) tests/comment-test.toit
+	@$(TOIT) tests/partial-indentation-test.toit
 
 $(SPEC_PATH):
 	@git clone $(SPEC_GIT) $(SPEC_PATH)

@@ -227,7 +227,7 @@ class Parser_:
         stack.add node
 
     if not stack.is-empty:
-      open-section-names := stack.map: | section/SectionNode | section.name
+      open-section-names := stack.map: | node/ContainerNode | node.name
       throw "Unclosed tags: $(open-section-names.join ", ")"
 
     return result
