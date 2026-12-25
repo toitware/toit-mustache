@@ -47,6 +47,11 @@ test-blocks:
   template := "  {{<p}}\n{{\$a}}new{{/a}}\n  {{/p}}\n"
   check "  <b>new</b>\n" template {"p": "<b>{{\$a}}x{{/a}}</b>\n"}
   check "    new\n  y\n" template {"p": "  {{\$a}}x{{/a}}\ny\n"}
+  // Replaced with nothing.
+  empty := "  {{<p}}\n{{\$a}}{{/a}}\n  {{/p}}\n"
+  check "  <b></b>\n" empty {"p": "<b>{{\$a}}x{{/a}}</b>\n"}
+  check "   y\n  z\n" empty {"p": "{{\$a}}x{{/a}} y\nz\n"}
+  check "  w\n  y\n" empty {"p": "w\n  {{\$a}}\n  x\n  {{/a}}\ny\n"}
 
 test-unclosed-tags:
   expect-throw "Unclosed tags: a": mustache.parse "{{#a}}"

@@ -162,6 +162,14 @@ class Renderer implements Visitor:
     output_ = old-output
     indentation = old-indentation
 
+    if replacement == "":
+      // Nothing was written, so we are still at the same place of the line.
+      at-line-start_ = is-first-on-line
+      if not node.is-standalone:
+        write-indentation_
+        output_.write node.indentation
+      return
+
     node-indentation := indentation + (block-indentation node)
     replacement = replace-indentation replacement --new-indentation=node-indentation
     if not is-first-on-line: replacement = replacement[node-indentation.size..]
